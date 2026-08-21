@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Loja Virtual</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    /* CABEÇALHO */
+
+    header {
+      background: #171717;
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    #cartButton {
+      border: 0;
+      background: #00b894;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* CONTEÚDO */
+
+    main {
+      padding: 40px 7%;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .hero h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    /* PRODUTOS */
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.08);
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #eef2f3;
+      margin-bottom: 15px;
+    }
+
+    .product h3 {
+      margin: 8px 0;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .add {
+      width: 100%;
+      border: 0;
+      background: #0984e3;
+      color: white;
+      padding: 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add:hover {
+      background: #0769b5;
+    }
+
+    /* CARRINHO */
+
+    .cart {
+      position: fixed;
+      right: -420px;
+      top: 0;
+      width: 390px;
+      max-width: 95%;
+      height: 100vh;
+      background: white;
+      z-index: 20;
+      box-shadow: -5px 0 25px rgba(0,0,0,.2);
+      padding: 25px;
+      transition: right .3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart.open {
+      right: 0;
+    }
+
+    .cartHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 15px;
+    }
+
+    #closeCart {
+      border: 0;
+      background: #eee;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    #cartItems {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 0;
+    }
+
+    .cartItem {
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+    }
+
+    .cartIcon {
+      font-size: 35px;
+    }
+
+    .cartItem h4 {
+      margin: 0 0 5px;
+    }
+
+    .quantity button {
+      border: 0;
+      background: #eee;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .remove {
+      border: 0;
+      background: transparent;
+      color: #d63031;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .cartFooter {
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+    }
+
+    #checkout {
+      width: 100%;
+      background: #00b894;
+      color: white;
+      border: 0;
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #777;
+      margin-top: 40px;
+    }
+
+    /* JANELA DE COMPRA FINALIZADA */
+
+    .success-message {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .success-message.show {
+      display: flex;
+    }
+
+    .success-box {
+      background: white;
+      width: 500px;
+      max-width: 90%;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4);
+    }
+
+    .success-icon {
+      font-size: 50px;
+    }
+
+    .success-box h2 {
+      color: #00b894;
+      font-size: 30px;
+    }
+
+    .success-box p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .success-box button {
+      background: #0984e3;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* BOTÃO SOBRE */
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      margin-top: 40px;
+      background: #171717;
+    }
+
+    #sobreButton {
+      background: #00b894;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #sobreButton:hover {
+      background: #008f72;
+    }
+
+    /* JANELA SOBRE */
+
+    .sobre-message {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .sobre-message.show {
+      display: flex;
+    }
+
+    .sobre-box {
+      background: white;
+      width: 400px;
+      max-width: 90%;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4);
+    }
+
+    .sobre-box h2 {
+      color: #00b894;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .sobre-box p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .sobre-box button {
+      background: #0984e3;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 900px) {
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+    }
+
+    @media (max-width: 550px) {
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 16px 5%;
+      }
+
+      main {
+        padding: 30px 5%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+
+<header>
+
+  <h1>🛍️ loja do seu zé</h1>
+
+  <button id="cartButton">
+    🛒 Carrinho (<span id="cartCount">0</span>)
+  </button>
+
+</header>
+
+
+<!-- PRODUTOS -->
+
+<main>
+
+  <section class="hero">
+
+    <h2>Produtos em destaque</h2>
+
+    <p>
+      Escolha seus produtos e adicione ao carrinho.
+    </p>
+
+  </section>
+
+
+  <section class="products">
+
+
+    <!-- PRODUTO 1 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+        alt="Fone de ouvido">
+
+      <h3>Fone Bluetooth</h3>
+
+      <p>
+        Fone sem fio com ótima qualidade de som.
+      </p>
+
+      <div class="price">
+        R$ 89,90
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(1)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+    <!-- PRODUTO 2 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80"
+        alt="Teclado">
+
+      <h3>Teclado Gamer</h3>
+
+      <p>
+        Teclado confortável para jogos e estudos.
+      </p>
+
+      <div class="price">
+        R$ 149,90
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(2)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+    <!-- PRODUTO 3 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80"
+        alt="Mouse">
+
+      <h3>Mouse Gamer</h3>
+
+      <p>
+        Mouse preciso e rápido para o seu computador.
+      </p>
+
+      <div class="price">
+        R$ 99,90
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(3)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+    <!-- PRODUTO 4 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=800&q=80"
+        alt="Controle">
+
+      <h3>Controle com videogeme</h3>
+
+      <p>
+        Controle e video game em otimas condições
+      </p>
+
+      <div class="price">
+        R$ 3.200,00
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(4)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+    <!-- PRODUTO 5 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+        alt="Notebook">
+
+      <h3>Notebook</h3>
+
+      <p>
+        Notebook para estudos, trabalho e entretenimento.
+      </p>
+
+      <div class="price">
+        R$ 2.999,90
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(5)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+    <!-- PRODUTO 6 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80"
+        alt="PC Gamer">
+
+      <h3>PC Gamer</h3>
+
+      <p>
+        Computador de alto desempenho para jogos.
+      </p>
+
+      <div class="price">
+        R$ 4.999,90
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(6)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+    <!-- PRODUTO 7 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=800&q=80"
+        alt="TV">
+
+      <h3>TV de 90 polegadas</h3>
+
+      <p>
+        TV de tela grande para filmes, séries e jogos.
+      </p>
+
+      <div class="price">
+        R$ 7.999,90
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(7)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+    <!-- PRODUTO 8 -->
+
+    <article class="product">
+
+      <img
+        src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=800&q=80"
+        alt="Mesa digitalizadora">
+
+      <h3>Mesa Digitalizadora</h3>
+
+      <p>
+        Ideal para desenhos e trabalhos digitais.
+      </p>
+
+      <div class="price">
+        R$ 399,90
+      </div>
+
+      <button
+        class="add"
+        onclick="addToCart(8)">
+
+        Adicionar ao carrinho
+
+      </button>
+
+    </article>
+
+
+  </section>
+
+</main>
+
+
+<!-- CARRINHO -->
+
+<aside class="cart" id="cart">
+
+  <div class="cartHeader">
+
+    <h2>🛒 Seu Carrinho</h2>
+
+    <button id="closeCart">
+      ✕
+    </button>
+
+  </div>
+
+
+  <div id="cartItems"></div>
+
+
+  <div class="cartFooter">
+
+    <strong>
+      Total: R$
+      <span id="cartTotal">
+        0,00
+      </span>
+    </strong>
+
+    <button
+      id="checkout"
+      onclick="checkout()">
+
+      Finalizar compra
+
+    </button>
+
+  </div>
+
+</aside>
+
+
+<!-- JANELA DE COMPRA FINALIZADA -->
+
+<div
+  id="successMessage"
+  class="success-message">
+
+  <div class="success-box">
+
+    <div class="success-icon">
+      ✅
+    </div>
+
+    <h2>
+      SUA COMPRA FOI FINALIZADA!
+    </h2>
+
+    <p>
+      Obrigado pela sua compra.
+    </p>
+
+    <button onclick="closeSuccess()">
+      Continuar comprando
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- RODAPÉ -->
+
+<footer>
+
+  <button
+    id="sobreButton"
+    onclick="mostrarSobre()">
+
+    Sobre
+
+  </button>
+
+</footer>
+
+
+<!-- JANELA SOBRE -->
+
+<div
+  id="sobreMessage"
+  class="sobre-message">
+
+  <div class="sobre-box">
+
+    <h2>
+      sobre o site
+    </h2>
+
+    <p>
+      em parceria com os aletronicos de seu zé essa
+loja foi criada como uma forma virtual de comprar seus protudos para
+saber mais acesse o link que sera inserido
+    </p>
+
+    <button onclick="fecharSobre()">
+      Fechar
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+  /* PRODUTOS */
+
+  const products = {
+
+    1: {
+      name: "Fone Bluetooth",
+      price: 89.90,
+      icon: "🎧"
+    },
+
+    2: {
+      name: "Teclado Gamer",
+      price: 149.90,
+      icon: "⌨️"
+    },
+
+    3: {
+      name: "Mouse Gamer",
+      price: 99.90,
+      icon: "🖱️"
+    },
+
+    4: {
+      name: "Controle Gamer",
+      price: 179.90,
+      icon: "🎮"
+    },
+
+    5: {
+      name: "Notebook",
+      price: 2999.90,
+      icon: "💻"
+    },
+
+    6: {
+      name: "PC Gamer",
+      price: 4999.90,
+      icon: "🖥️"
+    },
+
+    7: {
+      name: "TV de 90 polegadas",
+      price: 7999.90,
+      icon: "📺"
+    },
+
+    8: {
+      name: "Mesa Digitalizadora",
+      price: 399.90,
+      icon: "✏️"
+    }
+
+  };
+
+
+  /* CARRINHO */
+
+  let cart = [];
+
+
+  /* ADICIONAR AO CARRINHO */
+
+  function addToCart(id) {
+
+    const existing =
+      cart.find(item => item.id === id);
+
+
+    if (existing) {
+
+      existing.quantity++;
+
+    } else {
+
+      cart.push({
+        id: id,
+        quantity: 1
+      });
+
+    }
+
+
+    updateCart();
+
+
+    document
+      .getElementById("cart")
+      .classList.add("open");
+
+  }
+
+
+  /* ALTERAR QUANTIDADE */
+
+  function changeQuantity(id, amount) {
+
+    const item =
+      cart.find(item => item.id === id);
+
+
+    if (!item) return;
+
+
+    item.quantity += amount;
+
+
+    if (item.quantity <= 0) {
+
+      cart =
+        cart.filter(item => item.id !== id);
+
+    }
+
+
+    updateCart();
+
+  }
+
+
+  /* REMOVER */
+
+  function removeItem(id) {
+
+    cart =
+      cart.filter(item => item.id !== id);
+
+
+    updateCart();
+
+  }
+
+
+  /* ATUALIZAR CARRINHO */
+
+  function updateCart() {
+
+    const container =
+      document.getElementById("cartItems");
+
+
+    const count =
+      cart.reduce(
+        (sum, item) =>
+          sum + item.quantity,
+        0
+      );
+
+
+    const total =
+      cart.reduce(
+        (sum, item) => {
+
+          return sum +
+            products[item.id].price *
+            item.quantity;
+
+        },
+        0
+      );
+
+
+    document
+      .getElementById("cartCount")
+      .textContent = count;
+
+
+    document
+      .getElementById("cartTotal")
+      .textContent =
+        total
+          .toFixed(2)
+          .replace(".", ",");
+
+
+    if (cart.length === 0) {
+
+      container.innerHTML =
+        '<p class="empty">Seu carrinho está vazio.</p>';
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      cart.map(item => {
+
+        const product =
+          products[item.id];
+
+
+        return `
+
+          <div class="cartItem">
+
+            <div class="cartIcon">
+              ${product.icon}
+            </div>
+
+            <div>
+
+              <h4>
+                ${product.name}
+              </h4>
+
+              <div>
+                R$
+                ${product.price
+                  .toFixed(2)
+                  .replace(".", ",")}
+              </div>
+
+              <div class="quantity">
+
+                <button
+                  onclick="changeQuantity(${item.id}, -1)">
+
+                  −
+
+                </button>
+
+                ${item.quantity}
+
+                <button
+                  onclick="changeQuantity(${item.id}, 1)">
+
+                  +
+
+                </button>
+
+              </div>
+
+              <button
+                class="remove"
+                onclick="removeItem(${item.id})">
+
+                Remover
+
+              </button>
+
+            </div>
+
+            <strong>
+
+              R$
+              ${(product.price * item.quantity)
+                .toFixed(2)
+                .replace(".", ",")}
+
+            </strong>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+  }
+
+
+  /* ABRIR CARRINHO */
+
+  document
+    .getElementById("cartButton")
+    .onclick = function() {
+
+      document
+        .getElementById("cart")
+        .classList.add("open");
+
+    };
+
+
+  /* FECHAR CARRINHO */
+
+  document
+    .getElementById("closeCart")
+    .onclick = function() {
+
+      document
+        .getElementById("cart")
+        .classList.remove("open");
+
+    };
+
+
+  /* FINALIZAR COMPRA */
+
+  function checkout() {
+
+    if (cart.length === 0) {
+
+      alert(
+        "Seu carrinho está vazio!"
+      );
+
+      return;
+
+    }
+
+
+    cart = [];
+
+
+    updateCart();
+
+
+    document
+      .getElementById("cart")
+      .classList.remove("open");
+
+
+    document
+      .getElementById("successMessage")
+      .classList.add("show");
+
+  }
+
+
+  /* FECHAR JANELA DE COMPRA */
+
+  function closeSuccess() {
+
+    document
+      .getElementById("successMessage")
+      .classList.remove("show");
+
+  }
+
+
+  /* ABRIR JANELA SOBRE */
+
+  function mostrarSobre() {
+
+    document
+      .getElementById("sobreMessage")
+      .classList.add("show");
+
+  }
+
+
+  /* FECHAR JANELA SOBRE */
+
+  function fecharSobre() {
+
+    document
+      .getElementById("sobreMessage")
+      .classList.remove("show");
+
+  }
+
+
+  /* INICIAR CARRINHO */
+
+  updateCart();
+
+</script>
+
+</body>
+</html>
